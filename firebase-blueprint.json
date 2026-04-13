@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "TrackedVideo": {
+      "title": "Tracked Video",
+      "description": "A YouTube video being tracked for reporting.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string", "description": "The YouTube video ID." },
+        "url": { "type": "string", "format": "uri", "description": "Full YouTube URL." },
+        "title": { "type": "string", "description": "Video title." },
+        "thumbnail": { "type": "string", "format": "uri", "description": "Thumbnail URL." },
+        "status": { "type": "string", "enum": ["tracked", "reported", "removed", "blocked"], "description": "Current status of the video." },
+        "addedAt": { "type": "string", "format": "date-time", "description": "When the video was added to tracking." },
+        "reportedAt": { "type": "string", "format": "date-time", "description": "When the video was reported." },
+        "reportReason": { "type": "string", "description": "Reason for reporting." },
+        "channelHandle": { "type": "string", "description": "YouTube channel handle (e.g., @channelname)." },
+        "ownerUid": { "type": "string", "description": "UID of the user who added this video." }
+      },
+      "required": ["videoId", "url", "status", "addedAt", "ownerUid"]
+    },
+    "User": {
+      "title": "User",
+      "description": "User profile information.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string", "format": "uri" }
+      },
+      "required": ["uid", "email"]
+    }
+  },
+  "firestore": {
+    "/trackedVideos/{videoId}": {
+      "schema": "TrackedVideo",
+      "description": "Collection of videos being tracked."
+    },
+    "/users/{uid}": {
+      "schema": "User",
+      "description": "User profiles."
+    }
+  }
+}

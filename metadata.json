@@ -1,0 +1,6 @@
+{
+  "name": "YouTube Reporting Tool",
+  "description": "Track and report YouTube videos for content moderation and compliance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
